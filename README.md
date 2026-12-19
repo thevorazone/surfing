@@ -21,7 +21,7 @@ SURFING aims to provide the same experience as OpenSky, using modern native APIs
 Clone the repository and install dependencies:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/thevorazone/surfing.git
 cd Surf
 pip install -e ".[windows]"
 ```
