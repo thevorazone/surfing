@@ -6,7 +6,7 @@ A cross-platform screen sharing and remote control tool inspired by Freefall and
 SURFING aims to provide the same experience as OpenSky, using modern native APIs like **Windows Graphics Capture (WGC)** for high-performance screen capture on Windows.
 
 ## Features
-- **Modern Windows Capture**: Native WGC backend (same as OpenSky) for low latency and high performance.
+- **Modern Windows Capture**: Native WGC backend (same as SkyDive) for low latency and high performance.
 - **Cross-platform Input**: Input injection using native APIs or PyAutoGUI.
 - **Streaming Server**: Stream your screen to a web browser with real-time controls.
 - **Brain Module**: LLM-driven automation (Planner/Decider/SafetyGate) - *work in progress*.
@@ -57,7 +57,7 @@ Then open `src/client/index.html` in your browser.
 - `src/client/`: Web client for remote viewing/control.
 
 ## Comparison with Freefall
-Freefall is limited to Apple Silicon and macOS 14+. SURFING is built from the ground up to be cross-platform, with a primary focus on Windows performance using the same technology as OpenSky.
+Freefall is limited to Apple Silicon and macOS 14+. SURFING is built from the ground up to be cross-platform, with a primary focus on Windows performance using the same technology as SkyDive.
 
 ---
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
