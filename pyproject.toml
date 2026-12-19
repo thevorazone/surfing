@@ -1,0 +1,88 @@
+[project]
+name = "surfing"
+version = "0.1.0"
+description = "Cross-platform screen sharing and remote control tool inspired by Freefall/Skydiv"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ashmith", email = "ashmith@example.com"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+]
+dependencies = [
+    # Screen capture
+    "mss>=10.0.0",
+    "Pillow>=10.0.0",
+    # Input injection
+    "pyautogui>=0.9.54",
+    # LLM providers
+    "openai>=1.0.0",
+    "anthropic>=0.25.0",
+    # WebSocket for real-time communication
+    "websockets>=12.0",
+    # Utilities
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "click>=8.1.0",
+    "rich>=13.7.0",
+    "loguru>=0.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.5.0",
+    "mypy>=1.10.0",
+    "pre-commit>=3.6.0",
+]
+macos = [
+    # macOS-specific: CoreGraphics via PyObjC
+    "pyobjc-framework-CoreGraphics",
+    "pyobjc-framework-Quartz",
+    "pyobjc-framework-ApplicationServices",
+]
+windows = [
+    # Windows-specific
+    "pywin32>=306",
+    "comtypes>=1.2.0",
+    "windows-capture>=1.5.0",
+]
+
+[project.scripts]
+surfing = "surfing.cli:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+lint.select = ["E", "F", "I", "UP", "B", "C4", "SIM", "T20", "W", "ANN", "ARG", "PTH", "PL", "TRY", "NPY", "PD", "RET", "PERF", "LOG", "NPY"]
+lint.ignore = ["ANN101", "ANN102", "ANN201", "ARG001", "ARG002", "TRY003", "PTH118", "PTH120"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
